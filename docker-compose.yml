@@ -29,13 +29,17 @@ services:
       # To opt-out, uncomment and set to 'true':
       # N8N_MCP_TELEMETRY_DISABLED: ${N8N_MCP_TELEMETRY_DISABLED:-true}
 
-      # Optional: n8n API configuration (enables 16 additional management tools)
-      # Uncomment and configure to enable n8n workflow management
-      # N8N_API_URL: ${N8N_API_URL}
-      # N8N_API_KEY: ${N8N_API_KEY}
-      # N8N_API_TIMEOUT: ${N8N_API_TIMEOUT:-30000}
-      # N8N_API_MAX_RETRIES: ${N8N_API_MAX_RETRIES:-3}
-    
+      # n8n API configuration (enables 16 additional management tools)
+      MCP_AUTH_TOKEN: ${MCP_AUTH_TOKEN}
+      N8N_MODE: ${N8N_MODE:-true}
+      N8N_API_URL: ${N8N_API_URL}
+      N8N_API_KEY: ${N8N_API_KEY}
+      N8N_API_TIMEOUT: ${N8N_API_TIMEOUT:-30000}
+      N8N_API_MAX_RETRIES: ${N8N_API_MAX_RETRIES:-3}
+
+    networks:
+      - n8n-network
+
     # Volumes for persistence
     volumes:
       - n8n-mcp-data:/app/data
@@ -64,3 +68,8 @@ services:
 volumes:
   n8n-mcp-data:
     driver: local
+
+networks:
+  n8n-network:
+    external: true
+    name: n8n_n8n-network

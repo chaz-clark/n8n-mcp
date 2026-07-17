@@ -37,6 +37,10 @@ services:
       N8N_API_TIMEOUT: ${N8N_API_TIMEOUT:-30000}
       N8N_API_MAX_RETRIES: ${N8N_API_MAX_RETRIES:-3}
 
+      # SSRF gate: permissive allows RFC1918 — required because n8n-mcp reaches
+      # n8n at n8n:5678 (a private Docker IP) over the shared n8n-network.
+      WEBHOOK_SECURITY_MODE: ${WEBHOOK_SECURITY_MODE:-strict}
+
     networks:
       - n8n-network
 
@@ -44,9 +48,9 @@ services:
     volumes:
       - n8n-mcp-data:/app/data
     
-    # Port mapping
+    # Port mapping (bind to localhost only — not exposed to the LAN)
     ports:
-      - "${PORT:-3000}:${PORT:-3000}"
+      - "127.0.0.1:${PORT:-3000}:${PORT:-3000}"
     
     # Resource limits
     deploy:
